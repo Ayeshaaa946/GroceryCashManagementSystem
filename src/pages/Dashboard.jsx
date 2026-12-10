@@ -8,14 +8,10 @@ import {
   RefreshCw,
   TrendingUp,
   AlertTriangle,
-  ArrowUpRight,
   Store,
-  CalendarDays,
-  ShoppingBag,
-  ArrowRight
+  CalendarDays
 } from "lucide-react";
 import api from "../services/api";
-import "./Dashboard.css";
 
 function getList(data) {
   if (Array.isArray(data)) return data;
@@ -108,7 +104,7 @@ function Dashboard() {
         <AlertTriangle size={28} />
         <h3>Dashboard unavailable</h3>
         <p>{error}</p>
-        <button className="dashboard-refresh" onClick={loadDashboard}>
+        <button className="add-button" onClick={loadDashboard}>
           <RefreshCw size={17} />
           Try Again
         </button>
@@ -122,14 +118,14 @@ function Dashboard() {
       value: dashboard?.totalProducts ?? 0,
       description: "Products in your system",
       icon: Package,
-      color: "emerald"
+      color: "green"
     },
     {
       title: "Today's Sales",
       value: dashboard?.todaysSales ?? 0,
       description: "Sales recorded today",
       icon: Receipt,
-      color: "amber"
+      color: "orange"
     },
     {
       title: "Today's Revenue",
@@ -152,14 +148,14 @@ function Dashboard() {
   return (
     <div className="dashboard-page">
 
-      <section className="dashboard-hero">
-        <div className="dashboard-hero-content">
-          <div className="dashboard-hero-label">
+      <section className="dashboard-welcome">
+        <div className="welcome-content">
+          <div className="welcome-label">
             <Store size={15} />
             GROCERY STORE MANAGEMENT
           </div>
 
-          <h1>Welcome back!</h1>
+          <h2>Welcome back!</h2>
 
           <p>
             Here's an overview of your store's activity.
@@ -167,93 +163,77 @@ function Dashboard() {
             all in one place.
           </p>
 
-          <div className="dashboard-hero-date">
-            <CalendarDays size={16} />
-            {today}
-          </div>
+          <p>
+            <CalendarDays size={15} />
+            {" "}{today}
+          </p>
         </div>
 
-        <div className="dashboard-hero-decoration">
-          <div className="hero-circle hero-circle-one"></div>
-          <div className="hero-circle hero-circle-two"></div>
-          <div className="hero-store-icon">
-            <ShoppingBag size={62} strokeWidth={1.4} />
+        <div className="welcome-decoration">
+          <div className="welcome-icon">
+            <Store size={58} />
           </div>
         </div>
       </section>
 
-      <section className="dashboard-section">
-
-        <div className="dashboard-section-heading">
+      <section>
+        <div className="panel-heading">
           <div>
-            <span className="dashboard-eyebrow">AT A GLANCE</span>
-            <h2>Store Overview</h2>
+            <h3>Store Overview</h3>
             <p>Your store's key performance indicators</p>
           </div>
 
-          <button
-            className="dashboard-refresh"
-            onClick={loadDashboard}
-          >
+          <button className="add-button" onClick={loadDashboard}>
             <RefreshCw size={16} />
             Refresh
           </button>
         </div>
 
-        <div className="dashboard-stats">
+        <div className="dashboard-cards">
           {stats.map(stat => {
             const Icon = stat.icon;
 
             return (
-              <div className="dashboard-stat-card" key={stat.title}>
-                <div className="dashboard-stat-top">
-                  <div className={`dashboard-stat-icon ${stat.color}`}>
+              <div className="stat-card" key={stat.title}>
+                <div className="stat-top">
+                  <span>{stat.title}</span>
+
+                  <div className={`stat-icon ${stat.color}`}>
                     <Icon size={21} />
                   </div>
-
-                  <ArrowUpRight
-                    size={18}
-                    className="dashboard-stat-arrow"
-                  />
                 </div>
 
-                <div className="dashboard-stat-value">
-                  {stat.value}
-                </div>
-
-                <h3>{stat.title}</h3>
+                <h2>{stat.value}</h2>
                 <p>{stat.description}</p>
               </div>
             );
           })}
         </div>
-
       </section>
 
-      <section className="dashboard-panels">
+      <section className="dashboard-bottom">
 
-        <div className="dashboard-panel transactions-panel">
-          <div className="dashboard-panel-header">
+        <div className="panel transactions-panel">
+          <div className="panel-heading">
             <div>
-              <span className="dashboard-eyebrow">SALES ACTIVITY</span>
-              <h2>Recent Transactions</h2>
+              <h3>Recent Transactions</h3>
               <p>Latest recorded sales</p>
             </div>
 
-            <div className="dashboard-panel-icon">
+            <div className="panel-heading-icon">
               <TrendingUp size={20} />
             </div>
           </div>
 
           {transactions.length === 0 ? (
-            <div className="dashboard-empty">
+            <div className="empty-dashboard">
               <Receipt size={32} />
               <h3>No transactions yet</h3>
               <p>Recent sales will appear here.</p>
             </div>
           ) : (
-            <div className="dashboard-table-wrapper">
-              <table className="dashboard-table">
+            <div className="table-container">
+              <table>
                 <thead>
                   <tr>
                     <th>Sale ID</th>
@@ -277,7 +257,7 @@ function Dashboard() {
                       </td>
 
                       <td>
-                        <span className={`dashboard-status ${
+                        <span className={`status-badge ${
                           String(sale.status || "").toLowerCase() === "completed"
                             ? "completed"
                             : "other"
@@ -293,44 +273,43 @@ function Dashboard() {
           )}
         </div>
 
-        <div className="dashboard-panel stock-panel">
-          <div className="dashboard-panel-header">
+        <div className="panel">
+          <div className="panel-heading">
             <div>
-              <span className="dashboard-eyebrow">INVENTORY</span>
-              <h2>Low Stock Alerts</h2>
+              <h3>Low Stock Alerts</h3>
               <p>Products that need restocking</p>
             </div>
 
-            <div className="dashboard-panel-icon warning">
+            <div className="panel-heading-icon warning-icon">
               <AlertTriangle size={20} />
             </div>
           </div>
 
           {lowStock.length === 0 ? (
-            <div className="dashboard-empty">
+            <div className="empty-dashboard">
               <Package size={32} />
               <h3>Stock levels look good</h3>
               <p>There are no products below their reorder levels.</p>
             </div>
           ) : (
-            <div className="dashboard-stock-list">
+            <div className="low-stock-list">
               {lowStock.map(item => (
                 <div
-                  className="dashboard-stock-item"
+                  className="low-stock-item"
                   key={item.productID}
                 >
-                  <div className="dashboard-stock-product-icon">
+                  <div className="low-stock-product-icon">
                     <Package size={19} />
                   </div>
 
-                  <div className="dashboard-stock-info">
+                  <div className="low-stock-info">
                     <strong>{item.productName}</strong>
                     <span>
                       Reorder level: {item.reorderLevel}
                     </span>
                   </div>
 
-                  <div className="dashboard-stock-quantity">
+                  <div className="stock-quantity">
                     <strong>{item.quantity}</strong>
                     <span>Available</span>
                   </div>
@@ -341,12 +320,6 @@ function Dashboard() {
         </div>
 
       </section>
-
-      <div className="dashboard-footer-note">
-        <Store size={16} />
-        <span>Grocery & Cash Counter Management System</span>
-        <ArrowRight size={15} />
-      </div>
 
     </div>
   );
