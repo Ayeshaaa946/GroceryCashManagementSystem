@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../GroceryCashManagement.Application/GroceryCashManagement.Application.csproj" Id="fc561854-2889-4927-9286-52b8cc4b7484" />
+  <Project Path="../GroceryCashManagement.Domain/GroceryCashManagement.Domain.csproj" Id="ce439049-1617-4920-81f7-8517c404f9f9" />
+  <Project Path="../GroceryCashManagement.Infrastructure/GroceryCashManagement.Infrastructure.csproj" Id="b228afd9-16c0-4210-a65c-dabc6f7e73a3" />
+  <Project Path="GroceryCashManagement.API.csproj" />
+</Solution>
